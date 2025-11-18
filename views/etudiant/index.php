@@ -25,6 +25,7 @@
 </table>
 
 <br><br>
+ {% if session.privilege_id ==1 %}
 <a href="{{ base }}/etudiant/create" class="btn">Nouvel Étudiant</a>
-
+{% endif %}
 {{ include('layouts/footer.php') }}

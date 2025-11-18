@@ -16,6 +16,8 @@
       <li><a href="/formateur">Nos formateurs</a></li>
       <li><a href="/cours">Nos cours</a></li>
       <li><a href="/inscription">Liste des inscriptions</a></li>
+      <li><a href="/galerie">Galerie</a></li>
+      <li><a href="/auth/create">Connexion</a></li>
     </ul>
   </nav>
 </header>
@@ -23,18 +25,21 @@
  <section class="container">
     <h2>À propos de notre plateforme de cours en ligne</h2>
     <p>
-        Notre site <strong>Cours en ligne</strong> permet aux étudiants de s'inscrire à des formations variées, 
-        encadrées par des formateurs qualifiés. L'objectif est de faciliter l'apprentissage et le développement de compétences, 
-        à travers une interface simple et intuitive.
+       Notre site Cours en ligne est une plateforme de gestion interne destinée aux établissements d'enseignement. Elle permet de centraliser les informations sur les étudiants, les cours, les inscriptions et les formateurs.
     </p>
+    <p>Son objectif est d'optimiser la gestion pédagogique en offrant une interface simple, efficace et sécurisée aux administrateurs et utilisateurs autorisés.</p>
 
     <h3>Fonctionnalités principales</h3>
     <ul>
-        <li>Consulter la liste des étudiants inscrits</li>
-        <li>Découvrir les cours proposés et leur durée</li>
-        <li>Voir les détails de chaque formateur</li>
+        <li>Gérer la liste des étudiants inscrits</li>
+        <li>Planifier les cours</li>
+        <li>Administrer les profils des formateurs</li>
+        <li>Suivre les inscriptions et consulter les statistiques internes</li>
     </ul>
 </section>
 </main>
+  <footer>
+    <p>© 2025 Tous droits réservés - Meryem Bouzmane</p>
+  </footer>
 </body>
 </html>

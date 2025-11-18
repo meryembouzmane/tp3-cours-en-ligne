@@ -4,6 +4,8 @@ namespace App\Controllers;
 use App\Models\Cours;
 use App\Models\Formateur;
 use App\Providers\View;
+use App\Providers\Auth;
+
 class CoursController {
 public function index(): void {
     $model = new Cours();

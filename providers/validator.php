@@ -1,5 +1,6 @@
 <?php
 namespace App\Providers;
+use App\Models;
 
 class Validator {
     private $errors = array();
@@ -50,6 +51,16 @@ class Validator {
     public function email() {
         if (!empty($this->value) && !filter_var($this->value, FILTER_VALIDATE_EMAIL)) {
             $this->errors[$this->key]="Invalid $this->name format.";
+        }
+        return $this;
+    }
+
+     public function unique($model){
+        $model = 'App\\Models\\'.$model;
+        $model = new $model;
+        $unique = $model->unique($this->key, $this->value);
+        if($unique){
+            $this->errors[$this->key]="$this->name doit être unique.";
         }
         return $this;
     }

@@ -4,24 +4,32 @@ namespace App\Controllers;
 use App\Models\Etudiant;
 use App\Providers\View;
 use App\Providers\Validator;
+use App\Providers\Auth;
+
 
 
 class EtudiantController {
+
 public function index(): void {
-    $model = new Etudiant();
+    Auth::session();    
+    Auth::privilege([1, 2]);
+     $model = new Etudiant();
     $etudiants = $model->select();
 
     View::render('etudiant/index', ['etudiants' => $etudiants]);
     }
 
    public function create(): void {
+    Auth::session();
+    Auth::privilege(1);
+
     View::render('etudiant/create');    
 } 
 
 public function store($data) {
+    Auth::session();
 
     $validator = new Validator;
-
     $validator->field('nom', $data['nom'])->min(2)->max(45);
     $validator->field('email', $data['email'])->email()->max(100);
     $validator->field('niveau', $data['niveau'])->required()->max(45);
@@ -56,6 +64,9 @@ public function show($data = []): void {
 }
 
 public function edit($data = []) {
+    Auth::session();
+    Auth::privilege(1);
+
     if (isset($data['id']) && $data['id'] != null) {
         $etudiant = new Etudiant;
         $selectId = $etudiant->selectId($data['id']);
@@ -71,6 +82,9 @@ public function edit($data = []) {
     }
 }
 public function update($data=[] , $get=[] ) {
+        Auth::session();
+        Auth::privilege(1);
+
     if (isset($get['id']) && $get['id'] != null) {
 
         $validator = new Validator;
@@ -102,6 +116,8 @@ public function update($data=[] , $get=[] ) {
     }
 }
  public function delete($data){
+      if( Auth::session()){   
+        Auth::privilege(1);
         $etudiant = new Etudiant;
         $delete = $etudiant->delete($data['id']);
         if($delete){
@@ -109,7 +125,7 @@ public function update($data=[] , $get=[] ) {
         }else{
             return View::render('error', ['msg'=>'étudiant non supprimé']);
         }
-
+    }
     }
 }
 

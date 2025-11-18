@@ -26,8 +26,9 @@
         {% if errors.niveau is defined %}
             <span class="error">{{ errors.niveau }}</span>
         {% endif %}
-
+            {% if session.privilege_id ==1 %}
         <input type="submit" class="btn" value="Sauvegarder">
+        {% endif %}
     </form>
 </div>
 

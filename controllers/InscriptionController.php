@@ -5,9 +5,14 @@ use App\Models\Inscription;
 use App\Models\Etudiant;
 use App\Models\Cours;
 use App\Providers\View;
+use App\Providers\Auth;
+
 
 class InscriptionController {
     public function index(): void {
+        Auth::session();    
+        Auth::privilege([1, 2]);
+        
         $model = new Inscription();
         $inscriptions = $model->select();
 
